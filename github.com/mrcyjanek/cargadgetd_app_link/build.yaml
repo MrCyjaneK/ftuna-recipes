@@ -12,3 +12,5 @@ screenshots:
   - https://raw.githubusercontent.com/MrCyjaneK/cargadgetd_app_link/refs/heads/master/screenshots/screenshot1.png
 install:
   - cargadgetd-plugin-link
+depends:
+  - github.com/golang/go/go

@@ -9,3 +9,5 @@ description: |
 
 install:
   - mpris-am
+depends:
+  - github.com/golang/go/go

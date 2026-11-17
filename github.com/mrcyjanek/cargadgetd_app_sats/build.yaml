@@ -13,3 +13,5 @@ screenshots:
   - https://raw.githubusercontent.com/MrCyjaneK/cargadgetd_app_sats/refs/heads/master/screenshots/screenshot2.png
 install:
   - cargadgetd-plugin-sats
+depends:
+  - github.com/golang/go/go

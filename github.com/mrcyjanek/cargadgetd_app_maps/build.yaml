@@ -14,3 +14,5 @@ screenshots:
   - https://raw.githubusercontent.com/MrCyjaneK/cargadgetd_app_maps/refs/heads/master/screenshots/screenshot3.png
 install:
   - cargadgetd-plugin-maps
+depends:
+  - github.com/golang/go/go

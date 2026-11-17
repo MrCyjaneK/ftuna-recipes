@@ -13,3 +13,5 @@ screenshots:
 
 install:
   - cargadgetd-plugin-hello
+depends:
+  - github.com/golang/go/go

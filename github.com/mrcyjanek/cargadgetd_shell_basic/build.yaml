@@ -14,3 +14,5 @@ screenshots:
   - https://raw.githubusercontent.com/MrCyjaneK/cargadgetd_shell_basic/refs/heads/main/screenshots/screenshot3.png
 install:
   - cargadgetd-shell-basic
+depends:
+  - github.com/golang/go/go

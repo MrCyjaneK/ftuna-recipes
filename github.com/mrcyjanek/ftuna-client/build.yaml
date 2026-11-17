@@ -10,3 +10,5 @@ description: |
 icon: https://raw.githubusercontent.com/MrCyjaneK/ftuna-client/refs/heads/master/icons/256x256/ftuna.png
 install:
   - ftuna
+depends:
+  - github.com/golang/go/go

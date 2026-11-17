@@ -17,3 +17,5 @@ screenshots:
   - https://raw.githubusercontent.com/MrCyjaneK/cargadgetd_shell_neon/refs/heads/main/screenshots/screenshot6.png
 install:
   - cargadgetd-shell-neon
+depends:
+  - github.com/golang/go/go
