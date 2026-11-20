@@ -1,0 +1,10 @@
+name: Flutter 3.41.9
+commit: 59b244c240f9154bebc63df4ffd0c4c48f81da24
+ai: X
+path: rpm/flutter-sfos-3.41.9.spec
+arches: aarch64
+network: true
+description: |
+  Flutter 3.41.9 embedder for Sailfish OS.
+install:
+  - flutter-sfos-3.41.9
