@@ -23,10 +23,10 @@ install:
 - `ai` - [AI usage level](#ai-usage) - following Chum guidelines
 - `path` - directory inside the clone that sfosbuild builds, or one `.yaml` or `.spec` file. `.` is the repository root. A directory builds that directory's `rpm/*.yaml`, or `rpm/*.spec` when there is no yaml. A file builds only that file.
 - `network` - `true` lets the rpmbuild step reach the internet. The package is rated red, built online.
-- `overlay` - directory next to the recipe file whose files are copied onto the clone. Defaults to `overlay`. `go1_18/overlay` is that subdirectory.
+- `overlay` - directory next to the recipe file whose files are copied onto the clone. Defaults to `overlay`. `go1_19/overlay` is that subdirectory.
 - `patches` - directory next to the recipe file whose `*.patch` files are applied first. Defaults to `patches`.
 - `arches` - Which architectures to build: `aarch64`, `armv7hl`, `i486`, or a comma-separated list of those. `all`, empty, or omitted builds all three.
-- `depends` - recipe ids that must be built and published first. Go 1.19 lists `github.com/golang/go/go1_18`, and Go 1.21 lists `github.com/golang/go/go1_19`. A change to a dependency rebuilds the recipes that depend on it. The dependency has to build every architecture this recipe builds.
+- `depends` - recipe ids that must be built and published first. Go 1.19 lists `github.com/sailfishos/gcc`, and Go 1.21 lists `github.com/golang/go/go1_19`. A change to a dependency rebuilds the recipes that depend on it. The dependency has to build every architecture this recipe builds.
 - `description` - Description that appears in the UI
 - `screenshots` - Screanshots that appear in the UI
 - `install` - which packages should be installed by default, since one source can build multiple .rpms

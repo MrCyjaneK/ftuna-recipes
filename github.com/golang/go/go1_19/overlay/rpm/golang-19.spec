@@ -8,8 +8,8 @@ Source0:        %{name}-%{version}.tar.bz2
 BuildRequires:  bash
 BuildRequires:  binutils
 BuildRequires:  gcc
+BuildRequires:  gcc-go
 BuildRequires:  glibc-devel
-BuildRequires:  golang-18
 
 # The toolchain stores its own paths. Stripping and debuginfo are not useful here.
 %define debug_package %{nil}
@@ -19,7 +19,6 @@ BuildRequires:  golang-18
 %global __requires_exclude_from ^/usr/lib/golang-19/(src|misc)/.*$
 
 %global goroot %{_prefix}/lib/golang-19
-%global bootstrap_goroot %{_prefix}/lib/golang-18
 
 %description
 Go 1.19.13
@@ -28,21 +27,27 @@ Go 1.19.13
 %setup -q
 
 %build
-export GOROOT_BOOTSTRAP=%{bootstrap_goroot}
+boot=%{_builddir}/go-bootstrap
+rm -rf "$boot"
+mkdir -p "$boot/bin"
+cat > "$boot/bin/go" << 'EOF'
+#!/bin/sh
+unset GOROOT
+exec /usr/bin/go.gcc "$@"
+EOF
+chmod 755 "$boot/bin/go"
+
+export GOROOT_BOOTSTRAP=$boot
 export GOROOT_FINAL=%{goroot}
 export GOCACHE=%{_builddir}/go-cache
 export GO111MODULE=off
 export GOPROXY=off
-# Native 32-bit cmd/compile fills its own address space (the failure was
-# 3938353152 bytes mapped, then a 4MB allocation failed). The host was not
-# out of RAM. One package at a time and GOGC=10 keep that native compile
-# under 4GB. aarch64 is unchanged.
 case $(uname -m) in
 aarch64|arm64|x86_64) ;;
-*) export GOMAXPROCS=1 GOGC=10 ;;
+*) export GO19CONCURRENTCOMPILATION=0 GO_GCFLAGS=-c=1 GOMEMLIMIT=2GiB ;;
 esac
 cd src
-bash ./make.bash
+bash ./make.bash -v
 
 %install
 rm -rf %{buildroot}
