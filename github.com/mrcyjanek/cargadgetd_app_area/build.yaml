@@ -10,3 +10,5 @@ description: |
 icon: https://raw.githubusercontent.com/MrCyjaneK/cargadgetd_app_area/refs/heads/master/icon.png
 install:
   - cargadgetd-plugin-area
+depends:
+  - github.com/golang/go/go

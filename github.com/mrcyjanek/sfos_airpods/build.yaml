@@ -13,3 +13,5 @@ screenshots:
 install:
   - sfos_airpods
   - sfos_airpods-daemon
+depends:
+  - github.com/golang/go/go
