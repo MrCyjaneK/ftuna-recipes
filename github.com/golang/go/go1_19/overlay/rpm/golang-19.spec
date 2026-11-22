@@ -42,10 +42,7 @@ export GOROOT_FINAL=%{goroot}
 export GOCACHE=%{_builddir}/go-cache
 export GO111MODULE=off
 export GOPROXY=off
-case $(uname -m) in
-aarch64|arm64|x86_64) ;;
-*) export GO19CONCURRENTCOMPILATION=0 GO_GCFLAGS=-c=1 GOMEMLIMIT=2GiB ;;
-esac
+export GO19CONCURRENTCOMPILATION=0 GO_GCFLAGS=-c=1 GOMEMLIMIT=2GiB
 cd src
 bash ./make.bash -v
 
