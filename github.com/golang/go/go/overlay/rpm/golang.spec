@@ -35,9 +35,27 @@ export GOROOT_FINAL=%{goroot}
 export GOCACHE=%{_builddir}/go-cache
 export GO111MODULE=off
 export GOPROXY=off
-export GO19CONCURRENTCOMPILATION=0 GO_GCFLAGS=-c=1 GOMEMLIMIT=2GiB
+export GODEBUG=asyncpreemptoff=1,madvdontneed=0
+export GOMAXPROCS=1
+export BOOT_GO_GCFLAGS=-c=1
+export GO_GCFLAGS=-c=1
+export GOGC=10
 cd src
+(
+  set +x
+  while true; do
+    echo "golang build still running: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    sleep 100
+  done
+) &
+heartbeat=$!
+set +e
 bash ./make.bash -v
+rc=$?
+set -e
+kill "$heartbeat" 2>/dev/null || :
+wait "$heartbeat" 2>/dev/null || :
+exit "$rc"
 
 %install
 rm -rf %{buildroot}
@@ -60,6 +78,7 @@ export PATH="$GOROOT/bin:$PATH"
 export GOTOOLCHAIN=local
 export GO111MODULE=off
 export GOPROXY=off
+export GODEBUG=asyncpreemptoff=1,madvdontneed=0
 go version
 cat > %{_builddir}/hello.go << 'EOF'
 package main
