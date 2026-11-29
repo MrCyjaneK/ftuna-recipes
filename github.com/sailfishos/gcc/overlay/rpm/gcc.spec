@@ -10,10 +10,15 @@ Name: gcc-go
 %endif
 %endif
 
+# Sailfish 5.3 ships gcc 13.5.0 in /usr. This build produces different
+# crt objects and libexec binaries, so it lives under its own prefix.
+%global _prefix /opt/gccgo
 %ifarch aarch64 x86_64
-%define _libdir /usr/lib64
 %define _lib lib64
+%else
+%define _lib lib
 %endif
+%define _libdir %{_prefix}/%{_lib}
 
 %global isl_version 0.24
 
@@ -87,7 +92,7 @@ ExclusiveArch: %ix86 x86_64
 %endif
 
 %global gcc_version 13.5.0
-%global gcc_release 2
+%global gcc_release 3
 %global _unpackaged_files_terminate_build 0
 %global _performance_build 1
 %global build_ada 0
@@ -352,9 +357,7 @@ CC="$CC" CFLAGS="$OPT_FLAGS" CXXFLAGS="`echo $OPT_FLAGS | sed 's/ -Wall / /g'`" 
 	--enable-gold \
 	--with-plugin-ld=gold \
 %endif
-%ifarch aarch64 x86_64
-	--libdir=/usr/lib64 \
-%endif
+	--libdir=%{_libdir} \
 %ifarch %{ix86} x86_64
 	--with-tune=generic \
 %endif
@@ -543,6 +546,13 @@ ln -sf ..%{_prefix}/bin/cpp %{buildroot}/%{_lib}/cpp
 %if %{build_go}
 mv %{buildroot}%{_prefix}/bin/go{,.gcc}
 mv %{buildroot}%{_prefix}/bin/gofmt{,.gcc}
+# golang-19 execs /usr/bin/go.gcc and finds gccgo on PATH.
+mkdir -p %{buildroot}/usr/bin
+ln -s %{_prefix}/bin/go.gcc %{buildroot}/usr/bin/go.gcc
+ln -s %{_prefix}/bin/gccgo %{buildroot}/usr/bin/gccgo
+ln -s %{_prefix}/bin/gofmt.gcc %{buildroot}/usr/bin/gofmt.gcc
+mkdir -p %{buildroot}/etc/ld.so.conf.d
+echo %{_libdir} > %{buildroot}/etc/ld.so.conf.d/gccgo.conf
 %endif
 
 cxxconfig="`find %{gcc_target_platform}/libstdc++-v3/include -name c++config.h`"
@@ -1024,9 +1034,16 @@ rm -rf testlogs-%{_target_platform}-%{version}-%{release}
 %postun -n libgo -p /sbin/ldconfig
 
 %files
+%dir %{_prefix}
+%dir %{_prefix}/bin
+%dir %{_prefix}/libexec
+%dir %{_prefix}/%{_lib}
 %attr(755,root,root) %{_prefix}/bin/go.gcc
 %{_prefix}/bin/gccgo
 %attr(755,root,root) %{_prefix}/bin/gofmt.gcc
+/usr/bin/go.gcc
+/usr/bin/gccgo
+/usr/bin/gofmt.gcc
 %{_mandir}/man1/gccgo.1*
 %{_mandir}/man1/go.1*
 %{_mandir}/man1/gofmt.1*
@@ -1065,6 +1082,7 @@ rm -rf testlogs-%{_target_platform}-%{version}-%{release}
 %doc rpm.doc/go/*
 
 %files -n libgo
+%config(noreplace) /etc/ld.so.conf.d/gccgo.conf
 %attr(755,root,root) %{_prefix}/%{_lib}/libgo.so.22*
 %doc rpm.doc/libgo/*
 

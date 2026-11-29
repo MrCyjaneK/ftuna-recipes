@@ -4,6 +4,7 @@ path: .
 ai: H
 description: |
   GCC's Go frontend and runtime, built from the Sailfish OS GCC 13.5.0.
+  Installed under /opt/gccgo so it does not overwrite the system compiler.
 
 install:
   - gcc-go

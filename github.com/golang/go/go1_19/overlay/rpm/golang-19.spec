@@ -39,6 +39,12 @@ chmod 755 "$boot/bin/go"
 
 export GOROOT_BOOTSTRAP=$boot
 export GOROOT_FINAL=%{goroot}
+export PATH="/opt/gccgo/bin:$PATH"
+%ifarch aarch64 x86_64
+export LD_LIBRARY_PATH="/opt/gccgo/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+%else
+export LD_LIBRARY_PATH="/opt/gccgo/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+%endif
 export GOCACHE=%{_builddir}/go-cache
 export GO111MODULE=off
 export GOPROXY=off
