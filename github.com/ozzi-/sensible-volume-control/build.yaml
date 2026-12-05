@@ -1,0 +1,18 @@
+name: Sensible Volume Control
+commit: c87fc868a56e3dbd6d56d31155396878ed4c91e7
+path: .
+ai: H
+description: |
+  Finer, quieter, Android-like volume curve for Sailfish OS.
+
+  Replaces the coarse pulseaudio media volume tables with a uniform
+  26-step curve (near-silent minimum, about 1.84 dB per step) on speaker,
+  wired headphones, line-out, and Bluetooth. Call and voip streams stay
+  untouched.
+
+  Installing applies the curve. Removing restores the originals from
+  /opt/sfos-fine-volume-backup. Reboot after install or removal.
+
+  https://github.com/ozzi-/sensible-volume-control
+install:
+  - sensible-volume-control

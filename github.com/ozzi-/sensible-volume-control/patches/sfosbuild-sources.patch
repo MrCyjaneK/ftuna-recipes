@@ -1,0 +1,30 @@
+diff --git a/rpm/sensible-volume-control.spec b/rpm/sensible-volume-control.spec
+--- a/rpm/sensible-volume-control.spec
++++ b/rpm/sensible-volume-control.spec
+@@ -4,8 +4,7 @@ Release:        1
+ Summary:        Finer, quieter, Android-like volume curve for Sailfish OS
+ License:        MIT
+ URL:            https://github.com/ozzi-/sensible-volume-control
+-Source0:        apply.sh
+-Source1:        restore.sh
++Source0:        %{name}-%{version}.tar.bz2
+ BuildArch:      noarch
+ 
+ %description
+@@ -20,13 +19,12 @@ Reboot the phone after install or removal so pulseaudio reloads the tables.
+ Only the "media" stream is changed; "call" and "voip" are left untouched.
+ 
+ %prep
+-cp %{SOURCE0} apply.sh
+-cp %{SOURCE1} restore.sh
++%autosetup -n %{name}-%{version}
+ 
+ %install
+ mkdir -p %{buildroot}%{_datadir}/sensible-volume-control
+-install -m 0755 %{SOURCE0} %{buildroot}%{_datadir}/sensible-volume-control/apply.sh
+-install -m 0755 %{SOURCE1} %{buildroot}%{_datadir}/sensible-volume-control/restore.sh
++install -m 0755 apply.sh %{buildroot}%{_datadir}/sensible-volume-control/apply.sh
++install -m 0755 restore.sh %{buildroot}%{_datadir}/sensible-volume-control/restore.sh
+ 
+ %post
+ # Runs as root on install and upgrade. Backs up originals and writes the new
