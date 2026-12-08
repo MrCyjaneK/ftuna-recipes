@@ -1,5 +1,5 @@
 name: Plezy
-commit: 8f7a6668df5aea1f32c692684276cd36202efc77
+commit: b3d4e66da12e340c8653c777f85aef5bb777ad97
 path: .
 ai: X
 arches: aarch64
@@ -9,9 +9,9 @@ description: |
 
   https://github.com/edde746/plezy/pull/3264
 
-icon: https://raw.githubusercontent.com/MrCyjaneK/plezy/8f7a6668df5aea1f32c692684276cd36202efc77/assets/plezy.png
+icon: https://raw.githubusercontent.com/MrCyjaneK/plezy/b3d4e66da12e340c8653c777f85aef5bb777ad97/assets/plezy.png
 screenshots:
-  - https://raw.githubusercontent.com/MrCyjaneK/plezy/8f7a6668df5aea1f32c692684276cd36202efc77/assets/readme-showcase.webp
+  - https://raw.githubusercontent.com/MrCyjaneK/plezy/b3d4e66da12e340c8653c777f85aef5bb777ad97/assets/readme-showcase.webp
 install:
   - plezy
 depends:
