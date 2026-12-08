@@ -1,0 +1,11 @@
+name: Pico Player
+commit: 58cb504d87efc6b3d0a507a8d73c73e54a42fbf2
+path: .
+ai: H
+description: |
+  Minimal video player for Sailfish OS.
+
+  https://github.com/Michal-Szczepaniak/picoplayer
+icon: https://raw.githubusercontent.com/Michal-Szczepaniak/picoplayer/58cb504d87efc6b3d0a507a8d73c73e54a42fbf2/icons/128x128/picoplayer.png
+install:
+  - picoplayer

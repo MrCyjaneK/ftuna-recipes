@@ -1,0 +1,19 @@
+diff --git a/rpm/picoplayer.spec b/rpm/picoplayer.spec
+--- a/rpm/picoplayer.spec
++++ b/rpm/picoplayer.spec
+@@ -32,6 +32,15 @@ BuildRequires:  pkgconfig(nemo-gstreamer-interfaces-1.0)
+ BuildRequires:  dbus-glib-devel
+ BuildRequires:  nemo-qml-plugin-notifications-qt5-devel
+ BuildRequires:  desktop-file-utils
++BuildRequires:  cmake
++BuildRequires:  dbus-devel
++BuildRequires:  qt5-qttools-linguist
++BuildRequires:  pkgconfig(Qt5DBus)
++BuildRequires:  pkgconfig(Qt5Network)
++BuildRequires:  pkgconfig(Qt5Sql)
++BuildRequires:  pkgconfig(egl)
++BuildRequires:  pkgconfig(gstreamer-player-1.0)
++BuildRequires:  pkgconfig(gstreamer-video-1.0)
+ 
+ %description
+ Pico Player is minimal video player

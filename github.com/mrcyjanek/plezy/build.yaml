@@ -1,0 +1,18 @@
+name: Plezy
+commit: 8f7a6668df5aea1f32c692684276cd36202efc77
+path: .
+ai: X
+arches: aarch64
+network: true
+description: |
+  Plezy is a Plex, Jellyfin, and Emby client.
+
+  https://github.com/edde746/plezy/pull/3264
+
+icon: https://raw.githubusercontent.com/MrCyjaneK/plezy/8f7a6668df5aea1f32c692684276cd36202efc77/assets/plezy.png
+screenshots:
+  - https://raw.githubusercontent.com/MrCyjaneK/plezy/8f7a6668df5aea1f32c692684276cd36202efc77/assets/readme-showcase.webp
+install:
+  - plezy
+depends:
+  - github.com/mrcyjanek/flutter-sailfishos/flutter-sfos-3.47.7
