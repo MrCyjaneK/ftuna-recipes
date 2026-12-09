@@ -1,0 +1,11 @@
+name: Wownero wallet library
+commit: e46320c7fdb024e34fd66afebc12e5a1ef0b44c2
+ai: H
+path: .
+overlay: wownero/overlay
+arches: aarch64
+description: |
+  C API around the Wownero wallet2 library.
+install:
+  - libwownero-wallet2-api-c
+  - libwownero-wallet2-api-c-devel

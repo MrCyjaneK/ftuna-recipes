@@ -1,0 +1,11 @@
+name: Monero wallet library
+commit: e46320c7fdb024e34fd66afebc12e5a1ef0b44c2
+ai: H
+path: .
+overlay: monero/overlay
+arches: aarch64
+description: |
+  C API around the Monero wallet2 library.
+install:
+  - libmonero-wallet2-api-c
+  - libmonero-wallet2-api-c-devel
