@@ -1,5 +1,5 @@
 name: Flutter 3.44.0
-commit: bc0cea0718976c8b7828b58e166a66fc28bccc5c
+commit: 26eadc6563f7cd3bd948f246c8787508112b0402
 ai: X
 path: rpm/flutter-sfos-3.44.0.spec
 arches: aarch64
