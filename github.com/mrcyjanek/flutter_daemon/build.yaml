@@ -1,0 +1,13 @@
+name: Flutter Daemon Sailjail
+commit: 9445136fb5d042153d6ed2e2e478811ac046f8c3
+path: rpm/flutter-daemon-sailjail.spec
+ai: C
+description: |
+  Sailjail permission for apps that schedule background sync with flutter_daemon.
+
+  The timer and service stay in each app. This package only ships the shared permission file.
+
+  https://github.com/MrCyjaneK/flutter_daemon
+
+install:
+  - flutter-daemon-sailjail
