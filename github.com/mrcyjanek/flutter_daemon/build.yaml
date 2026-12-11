@@ -1,5 +1,5 @@
 name: Flutter Daemon Sailjail
-commit: 9445136fb5d042153d6ed2e2e478811ac046f8c3
+commit: 284e1f5c6c0c691bd1adaff07d29b35c490bee55
 path: rpm/flutter-daemon-sailjail.spec
 ai: C
 description: |
