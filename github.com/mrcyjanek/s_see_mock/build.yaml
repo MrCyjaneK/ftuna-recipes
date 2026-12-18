@@ -1,0 +1,12 @@
+name: Space Mock
+commit: a482621725463f447763aa6150b2de37c7f02b1b
+path: .
+ai: B
+description: |
+  SEE module that returns file hashes.
+
+  https://github.com/MrCyjaneK/s_see_mock
+install:
+  - space-module-mock
+depends:
+  - github.com/golang/go/go

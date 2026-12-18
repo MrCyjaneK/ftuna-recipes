@@ -1,0 +1,11 @@
+name: Space Eyes
+commit: 6b368e8631985dbb9a417d4780f86344d61b8af7
+path: .
+ai: B
+arches: aarch64
+description: |
+  SEE module that reads images: EXIF, objects, text, codes, and faces.
+
+  https://github.com/MrCyjaneK/s_see_eyes
+install:
+  - space-module-eyes

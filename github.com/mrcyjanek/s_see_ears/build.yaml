@@ -1,0 +1,11 @@
+name: Space Ears
+commit: e7d1317adb41cc7dba802eb593ccbb64b4e72705
+path: .
+ai: B
+arches: aarch64
+description: |
+  SEE module that transcribes speech from audio and video.
+
+  https://github.com/MrCyjaneK/s_see_ears
+install:
+  - space-module-ears

@@ -1,0 +1,12 @@
+name: Space Geo
+commit: 31b2c390e49d99efea211683a329aca6a8dd1f92
+path: .
+ai: B
+description: |
+  SEE module that reverse-geocodes images with EXIF GPS.
+
+  https://github.com/MrCyjaneK/s_see_geo
+install:
+  - space-module-geo
+depends:
+  - github.com/golang/go/go

@@ -1,0 +1,11 @@
+name: Space Thumbnailer
+commit: fd7371d435e5f9c35aabb5f8a6f9b28ff05cf46d
+path: .
+ai: B
+arches: aarch64
+description: |
+  SEE module that writes JPEG thumbnails for images and video.
+
+  https://github.com/MrCyjaneK/s_see_thumbnailer
+install:
+  - space-module-thumbnailer

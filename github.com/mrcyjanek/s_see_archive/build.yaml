@@ -1,0 +1,13 @@
+name: Space Archive
+commit: 2b6ff38c89cd9c31768ee03bfeb8ae92d548394f
+path: .
+ai: B
+network: true
+description: |
+  SEE module that lists files inside archives.
+
+  https://github.com/MrCyjaneK/s_see_archive
+install:
+  - space-module-archive
+depends:
+  - github.com/golang/go/go
