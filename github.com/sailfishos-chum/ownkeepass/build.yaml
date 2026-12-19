@@ -1,0 +1,30 @@
+name: ownKeepass
+commit: d2685455c33d9154885c669c75efbf297e014c35
+path: .
+ai: B
+description: |
+  ownKeepass is a password safe application for Sailfish OS. It stores
+  passwords, PINs, TANs, and other secret data in a local Keepass database
+  encrypted with a master password.
+
+  Keepass 2 databases can be opened on the desktop with Keepass, KeepassX,
+  or KeepassXC. TOTP codes from stored entries are shown in the app.
+
+  TOTP support was developed with AI, and the code was human-reviewed.
+
+  https://github.com/sailfishos-chum/ownkeepass
+icon: https://raw.githubusercontent.com/sailfishos-chum/ownkeepass/d2685455c33d9154885c669c75efbf297e014c35/Sailfish/icons/harbour-ownkeepass.svg
+screenshots:
+  - https://raw.githubusercontent.com/sailfishos-chum/ownkeepass/d2685455c33d9154885c669c75efbf297e014c35/screenshots/screenshot-ownkeepass1.png
+  - https://raw.githubusercontent.com/sailfishos-chum/ownkeepass/d2685455c33d9154885c669c75efbf297e014c35/screenshots/screenshot-ownkeepass2.png
+  - https://raw.githubusercontent.com/sailfishos-chum/ownkeepass/d2685455c33d9154885c669c75efbf297e014c35/screenshots/screenshot-ownkeepass3.png
+  - https://raw.githubusercontent.com/sailfishos-chum/ownkeepass/d2685455c33d9154885c669c75efbf297e014c35/screenshots/screenshot-ownkeepass4.png
+  - https://raw.githubusercontent.com/sailfishos-chum/ownkeepass/d2685455c33d9154885c669c75efbf297e014c35/screenshots/screenshot-ownkeepass5.png
+  - https://raw.githubusercontent.com/sailfishos-chum/ownkeepass/d2685455c33d9154885c669c75efbf297e014c35/screenshots/screenshot-ownkeepass6.png
+install:
+  - harbour-ownkeepass
+depends:
+  - github.com/sailfishos-chum/libsodium
+  - github.com/sailfishos-chum/libargon2
+repos:
+  - https://repo-oss.ftuna.eu/{version}/{arch};https://repo-oss.ftuna.eu/ftuna-oss.key

@@ -1,0 +1,11 @@
+name: libsodium
+commit: a7aeffdcf849fdd547c22c8c309a7a3b950e9d98
+path: .
+ai: H
+description: |
+  Sodium is a modern, easy-to-use software library for encryption,
+  decryption, signatures, password hashing, and more.
+
+  https://github.com/sailfishos-chum/libsodium
+install:
+  - libsodium

@@ -1,0 +1,10 @@
+name: libargon2
+commit: ebfc33f2ffb4e8151609d188fc6cc88bbc3d8e1c
+path: .
+ai: H
+description: |
+  A multi-arch library implementing the Argon2 password hashing algorithm.
+
+  https://github.com/sailfishos-chum/libargon2
+install:
+  - libargon2
