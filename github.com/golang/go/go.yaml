@@ -1,8 +1,8 @@
-name: Go 1.27.3
-commit: 2aae1000ea1d4b28923b96db28acf4e3b99d6aff
+name: Go 1.27.5
+commit: f5502b774a978526436e7e00b1ddcdd37467d183
 ai: H
 description: |
-  Go 1.27.3, the default Go toolchain.
+  Go 1.27.5, the default Go toolchain.
 path: .
 overlay: go/overlay
 patches: go/patches

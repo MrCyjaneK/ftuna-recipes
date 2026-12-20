@@ -8,6 +8,7 @@ Source0:        %{name}-%{version}.tar.bz2
 BuildRequires:  bash
 BuildRequires:  binutils
 BuildRequires:  gcc
+BuildRequires:  git
 BuildRequires:  glibc-devel
 BuildRequires:  golang-19
 

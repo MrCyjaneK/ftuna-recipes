@@ -1,13 +1,14 @@
 Name:           golang
-Version:        1.27.3
+Version:        1.27.5
 Release:        0
-Summary:        Go 1.27.3 compiler and tools
+Summary:        Go 1.27.5 compiler and tools
 License:        BSD-3-Clause
 URL:            https://go.dev/
 Source0:        %{name}-%{version}.tar.bz2
 BuildRequires:  bash
 BuildRequires:  binutils
 BuildRequires:  gcc
+BuildRequires:  git
 BuildRequires:  glibc-devel
 BuildRequires:  golang-26
 
@@ -22,7 +23,7 @@ BuildRequires:  golang-26
 %global bootstrap_goroot %{_prefix}/lib/golang-26
 
 %description
-Go 1.27.3
+Go 1.27.5
 
 %prep
 %setup -q

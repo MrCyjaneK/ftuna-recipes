@@ -9,6 +9,7 @@ BuildRequires:  bash
 BuildRequires:  binutils
 BuildRequires:  gcc
 BuildRequires:  gcc-go
+BuildRequires:  git
 BuildRequires:  glibc-devel
 
 # The toolchain stores its own paths. Stripping and debuginfo are not useful here.
