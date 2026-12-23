@@ -1,0 +1,13 @@
+diff --git a/server/src/appsettings.cpp b/server/src/appsettings.cpp
+index 051febc..15ac372 100644
+--- a/server/src/appsettings.cpp
++++ b/server/src/appsettings.cpp
+@@ -82,7 +82,7 @@ void AppSettings::initDefaults()
+   CHECK(MAPMANAGER_SETTINGS "assume_files_exist", 0);
+ 
+   CHECK(MAPMANAGER_SETTINGS "provided_url",
+-        "https://raw.githubusercontent.com/rinigus/osmscout-server/master/scripts/import/provided/url.json");
++        "https://static.mrcyjanek.net/osm/latest/url.json");
+ 
+   /////////////////////////////////////////
+   /// defaults for libosmscout
