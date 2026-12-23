@@ -1,0 +1,16 @@
+name: Valhalla Lite
+commit: bfe9ed3fd5470bd8be1f6a58fac9aadb21beb15b
+path: .
+ai: H
+description: |
+  Valhalla is an open source routing engine for OpenStreetMap. This
+  package builds the shared routing libraries used by OSM Scout Server.
+
+  https://github.com/rinigus/pkg-valhalla-lite
+install:
+  - valhalla-lite
+  - valhalla-lite-devel
+depends:
+  - github.com/sailfishos-chum/jq
+repos:
+  - https://repo-oss.ftuna.eu/{version}/{arch};https://repo-oss.ftuna.eu/ftuna-oss.key

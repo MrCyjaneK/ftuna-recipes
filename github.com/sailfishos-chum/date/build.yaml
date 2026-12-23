@@ -1,0 +1,12 @@
+name: date
+commit: 061f957cc0933e4cfc8fe8beaa6e1bc4db71e53e
+path: .
+ai: H
+description: |
+  date is a C++11/14/17 library based on chrono. It adds calendar types
+  and a timezone library that parses the IANA timezone database.
+
+  https://github.com/sailfishos-chum/date
+install:
+  - libdate-tz
+  - date-devel

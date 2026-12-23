@@ -1,0 +1,12 @@
+name: Oniguruma
+commit: 717b791576266525fa88086e5e3b1b4782d961e5
+path: .
+ai: H
+description: |
+  Oniguruma is a modern and flexible regular expressions library. It
+  supports a variety of character encodings and is used by jq.
+
+  https://github.com/sailfishos-chum/oniguruma
+install:
+  - oniguruma-libs
+  - oniguruma-devel

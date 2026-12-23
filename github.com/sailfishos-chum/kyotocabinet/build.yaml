@@ -1,0 +1,12 @@
+name: Kyoto Cabinet
+commit: 748f6336a6b670cf35e61d3d3b5f07a90f6e97bd
+path: .
+ai: H
+description: |
+  Kyoto Cabinet is a library of routines for managing a database of
+  key-value records organized as a hash table or B+ tree.
+
+  https://github.com/sailfishos-chum/kyotocabinet
+install:
+  - libkyotocabinet
+  - libkyotocabinet-devel

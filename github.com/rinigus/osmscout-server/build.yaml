@@ -1,0 +1,25 @@
+name: OSM Scout Server
+commit: aae442c5d12345366f677729a004cb00a8115530
+path: .
+ai: H
+description: |
+  OSM Scout Server is a drop-in replacement for online map services. It
+  provides map tiles, search, and routing from offline maps stored on
+  the device.
+
+  https://github.com/rinigus/osmscout-server
+icon: https://raw.githubusercontent.com/rinigus/osmscout-server/aae442c5d12345366f677729a004cb00a8115530/gui/icons/osmscout-server.svg
+screenshots:
+  - https://raw.githubusercontent.com/rinigus/osmscout-server/aae442c5d12345366f677729a004cb00a8115530/screenshots/main.png
+install:
+  - harbour-osmscout-server
+depends:
+  - github.com/sailfishos-chum/marisa
+  - github.com/sailfishos-chum/libmicrohttpd
+  - github.com/sailfishos-chum/kyotocabinet
+  - github.com/rinigus/pkg-libpostal
+  - github.com/rinigus/pkg-valhalla-lite
+  - github.com/sailfishos-chum/date
+  - github.com/sailfishos-chum/mapnik
+repos:
+  - https://repo-oss.ftuna.eu/{version}/{arch};https://repo-oss.ftuna.eu/ftuna-oss.key

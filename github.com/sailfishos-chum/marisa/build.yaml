@@ -1,0 +1,12 @@
+name: MARISA
+commit: fd75113008995897015b1c950517515939c0fb88
+path: .
+ai: H
+description: |
+  MARISA is a space-efficient trie data structure. libmarisa is a C++
+  library for building dictionaries and searching keys in them.
+
+  https://github.com/sailfishos-chum/marisa
+install:
+  - libmarisa
+  - libmarisa-devel

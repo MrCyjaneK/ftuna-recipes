@@ -1,0 +1,14 @@
+name: jq
+commit: 653137f01fd65f839242e810ce5a91908c45076b
+path: .
+ai: H
+description: |
+  jq is a lightweight and flexible command-line JSON processor.
+
+  https://github.com/sailfishos-chum/jq
+install:
+  - jq
+depends:
+  - github.com/sailfishos-chum/oniguruma
+repos:
+  - https://repo-oss.ftuna.eu/{version}/{arch};https://repo-oss.ftuna.eu/ftuna-oss.key

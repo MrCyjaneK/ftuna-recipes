@@ -1,0 +1,16 @@
+name: Mapnik
+commit: 37e4a5ad98722febbac5b6f4b412c56ed1bdd1b6
+path: .
+ai: H
+description: |
+  Mapnik is a toolkit for developing mapping applications. It renders
+  geographic objects such as maps, layers, datasources, and features.
+
+  https://github.com/sailfishos-chum/mapnik
+install:
+  - mapnik
+  - mapnik-devel
+depends:
+  - github.com/sailfishos-chum/proj
+repos:
+  - https://repo-oss.ftuna.eu/{version}/{arch};https://repo-oss.ftuna.eu/ftuna-oss.key

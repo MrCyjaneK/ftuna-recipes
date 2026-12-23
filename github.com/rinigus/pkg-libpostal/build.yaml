@@ -1,0 +1,12 @@
+name: libpostal
+commit: 7ed04386bdf226c5b584ac716909529634dc1810
+path: .
+ai: H
+description: |
+  libpostal is a C library for parsing and normalizing street addresses
+  around the world.
+
+  https://github.com/rinigus/pkg-libpostal
+install:
+  - libpostal
+  - libpostal-devel

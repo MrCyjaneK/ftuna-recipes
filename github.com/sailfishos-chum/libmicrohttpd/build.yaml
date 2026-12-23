@@ -1,0 +1,11 @@
+name: libmicrohttpd
+commit: 5938c02668cbc8870a0d1e15458414d8ee87ac54
+path: .
+ai: H
+description: |
+  GNU libmicrohttpd is a small C library that makes it easy to run an
+  HTTP server as part of another application.
+
+  https://github.com/sailfishos-chum/libmicrohttpd
+install:
+  - libmicrohttpd-devel

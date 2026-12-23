@@ -1,0 +1,12 @@
+name: PROJ.4
+commit: 31a113d2be2337be444cc7a7fd6af30606dc4101
+path: .
+ai: H
+description: |
+  PROJ.4 converts geographic longitude and latitude coordinates into
+  cartesian coordinates, and provides a C API for that conversion.
+
+  https://github.com/sailfishos-chum/proj
+install:
+  - proj
+  - proj-devel
