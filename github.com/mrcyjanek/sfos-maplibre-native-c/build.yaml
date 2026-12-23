@@ -1,0 +1,12 @@
+name: MapLibre Native C
+commit: e3ab332faf8b02e1ffe72ed7aecd19c29ac14262
+path: .
+ai: C
+network: true
+description: |
+  C API of the MapLibre Native map renderer, built for OpenGL ES.
+
+  https://github.com/MrCyjaneK/sfos-maplibre-native-c
+install:
+  - maplibre-native-c
+  - maplibre-native-c-devel
