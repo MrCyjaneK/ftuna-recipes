@@ -1,0 +1,14 @@
+name: Mapbox GL QML Plugin
+commit: 79e0cccea5720b6937c39ce33dc7159df63225fa
+path: .
+ai: H
+description: |
+  QML plugin for MapLibre GL Native, the Mapbox GL Native fork.
+
+  https://github.com/rinigus/mapbox-gl-qml
+install:
+  - mapboxgl-qml
+depends:
+  - github.com/rinigus/pkg-maplibre-gl-native
+repos:
+  - https://repo-oss.ftuna.eu/{version}/{arch};https://repo-oss.ftuna.eu/ftuna-oss.key

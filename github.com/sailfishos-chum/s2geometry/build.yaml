@@ -1,0 +1,13 @@
+name: S2 Geometry Library
+commit: b54e4e372d84cbb5212a89d0a20442d8d4660a6a
+path: .
+ai: H
+description: |
+  S2 is a library for spherical geometry. It represents all data on a
+  three-dimensional sphere, which makes it possible to build a worldwide
+  geographic database with no seams or singularities.
+
+  https://github.com/sailfishos-chum/s2geometry
+install:
+  - s2geometry
+  - s2geometry-devel

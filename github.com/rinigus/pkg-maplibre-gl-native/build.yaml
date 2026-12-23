@@ -1,0 +1,14 @@
+name: Maplibre GL Native Qt
+commit: b0f203d517135c60c30ca99c6e8c2e0a5af5b4d1
+path: .
+ai: H
+description: |
+  MapLibre GL Native Qt is a library for embedding interactive,
+  customizable vector maps into native applications. It renders Mapbox
+  Style Specification stylesheets and Mapbox Vector Tile sources with
+  OpenGL.
+
+  https://github.com/rinigus/pkg-maplibre-gl-native
+install:
+  - qmaplibregl
+  - qmaplibregl-devel

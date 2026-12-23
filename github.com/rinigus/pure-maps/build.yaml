@@ -1,0 +1,23 @@
+name: Pure Maps
+commit: 7fb1441f4561771451f4000e51951e2ab86d62c9
+path: .
+ai: H
+description: |
+  Pure Maps is a full-featured map and navigation application allowing
+  you to explore maps, search for addresses and points of interest, as
+  well as assist with navigation. For that, it uses online or offline
+  service providers.
+
+  https://github.com/rinigus/pure-maps
+icon: https://raw.githubusercontent.com/rinigus/pure-maps/7fb1441f4561771451f4000e51951e2ab86d62c9/data/pure-maps.svg
+screenshots:
+  - https://raw.githubusercontent.com/rinigus/pure-maps/7fb1441f4561771451f4000e51951e2ab86d62c9/screenshots/main.png
+  - https://raw.githubusercontent.com/rinigus/pure-maps/7fb1441f4561771451f4000e51951e2ab86d62c9/screenshots/menu_sfos.png
+  - https://raw.githubusercontent.com/rinigus/pure-maps/7fb1441f4561771451f4000e51951e2ab86d62c9/screenshots/traffic.png
+install:
+  - harbour-pure-maps
+depends:
+  - github.com/sailfishos-chum/s2geometry
+  - github.com/rinigus/mapbox-gl-qml
+repos:
+  - https://repo-oss.ftuna.eu/{version}/{arch};https://repo-oss.ftuna.eu/ftuna-oss.key
