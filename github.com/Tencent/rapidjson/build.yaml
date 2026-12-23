@@ -1,0 +1,12 @@
+name: RapidJSON
+commit: f54b0e47a08782a6131cc3d60f94d038fa6e0a51
+path: .
+ai: H
+description: |
+  RapidJSON is a header-only C++ library for parsing and generating
+  JSON. Valhalla headers include it, so OSM Scout Server needs it to
+  compile.
+
+  https://github.com/Tencent/rapidjson
+install:
+  - rapidjson-devel

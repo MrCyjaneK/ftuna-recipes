@@ -1,5 +1,5 @@
 name: OSM Scout Server
-commit: aae442c5d12345366f677729a004cb00a8115530
+commit: dc5cfc83b3271564ec217dfaa0a8aaf547a032c5
 path: .
 ai: H
 description: |
@@ -19,6 +19,7 @@ depends:
   - github.com/sailfishos-chum/kyotocabinet
   - github.com/rinigus/pkg-libpostal
   - github.com/rinigus/pkg-valhalla-lite
+  - github.com/Tencent/rapidjson
   - github.com/sailfishos-chum/date
   - github.com/sailfishos-chum/mapnik
 repos:
