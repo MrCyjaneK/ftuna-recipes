@@ -1,0 +1,23 @@
+diff --git a/compile_graphics.sh b/compile_graphics.sh
+index 0000000..1111111 100644
+--- a/compile_graphics.sh
++++ b/compile_graphics.sh
+@@ -6,6 +6,8 @@
+ # CakeImageWidget automatically takes care of loading the compiled .vec file
+ # if for whatever reason you don't wanna use it, do SvgPicture(AssetBytesLoader("assets/new-ui/something.svg.vec"))
+ 
++set -euo pipefail
++
+ src="res/pictures"
+ dst="assets/new-ui"
+ 
+@@ -19,7 +21,5 @@
+ 
+     mkdir -p "$outdir"
+     find "$dir" -maxdepth 1 -type f -name '*.svg' -exec cp {} "$indir" ';'
+-    dart run vector_graphics_compiler --input-dir "$indir" --out-dir "$outdir" >/dev/null &
++    dart run vector_graphics_compiler --input-dir "$indir" --out-dir "$outdir" >/dev/null
+ done < <(find "$src" -type d)
+-
+-wait
+\ No newline at end of file
