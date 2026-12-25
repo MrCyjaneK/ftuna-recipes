@@ -1,0 +1,11 @@
+name: Rust 1.101.0
+commit: a044593c612b006486ec0a5fe82bbc47ae4aab89
+ai: C
+path: .
+network: true
+arches: all
+description: |
+  Rust 1.101.0 compiler, standard library, Cargo, rustfmt, and Clippy.
+  Installed from the official prebuilt toolchain.
+install:
+  - rust
