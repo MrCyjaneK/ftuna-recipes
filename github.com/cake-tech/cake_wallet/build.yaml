@@ -1,5 +1,5 @@
 name: Cake Wallet
-commit: 107854050a1c52f7b2d511c73bc9560e51a5d102
+commit: f9720acb1385ef6eb520c4c47d691939c71dac74
 path: .
 ai: X
 arches: aarch64
@@ -10,7 +10,7 @@ description: |
   crypto wallet.
 
   https://github.com/cake-tech/cake_wallet
-icon: https://raw.githubusercontent.com/cake-tech/cake_wallet/107854050a1c52f7b2d511c73bc9560e51a5d102/elinux/icons/256x256/cake_wallet.png
+icon: https://raw.githubusercontent.com/cake-tech/cake_wallet/f9720acb1385ef6eb520c4c47d691939c71dac74/elinux/icons/256x256/cake_wallet.png
 install:
   - cake_wallet
 depends:
