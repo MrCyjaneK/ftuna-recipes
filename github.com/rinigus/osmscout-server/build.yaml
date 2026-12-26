@@ -1,5 +1,5 @@
 name: OSM Scout Server
-commit: 29f265c3a2678fe39157f24a5dddd6eb565b5dd9
+commit: d6619ff8db215af50a18a8229fee94c80232e793
 path: .
 ai: H
 description: |
@@ -8,9 +8,9 @@ description: |
   the device.
 
   https://github.com/rinigus/osmscout-server
-icon: https://raw.githubusercontent.com/rinigus/osmscout-server/29f265c3a2678fe39157f24a5dddd6eb565b5dd9/gui/icons/osmscout-server.svg
+icon: https://raw.githubusercontent.com/rinigus/osmscout-server/d6619ff8db215af50a18a8229fee94c80232e793/gui/icons/osmscout-server.svg
 screenshots:
-  - https://raw.githubusercontent.com/rinigus/osmscout-server/29f265c3a2678fe39157f24a5dddd6eb565b5dd9/screenshots/main.png
+  - https://raw.githubusercontent.com/rinigus/osmscout-server/d6619ff8db215af50a18a8229fee94c80232e793/screenshots/main.png
 install:
   - harbour-osmscout-server
 depends:
