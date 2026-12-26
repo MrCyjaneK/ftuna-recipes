@@ -85,6 +85,12 @@ rm -f %{buildroot}%{rustlib}/install.log
 rm -f %{buildroot}%{rustlib}/uninstall.sh
 # The installer records DESTDIR paths. RPM rejects buildroot paths in the payload.
 find %{buildroot}%{rustlib} -name 'manifest-*' -exec sed -i "s|%{buildroot}||g" {} +
+rm -f %{_builddir}/%{name}.llvm
+if ls %{buildroot}%{_prefix}/lib/libLLVM* >/dev/null 2>&1; then
+	echo "%{_prefix}/lib/libLLVM*" > %{_builddir}/%{name}.llvm
+else
+	: > %{_builddir}/%{name}.llvm
+fi
 
 %check
 triple=$(cat .rust-triple)
@@ -119,7 +125,7 @@ cargo run --offline --manifest-path %{_builddir}/hello-cargo/Cargo.toml
 
 %postun -p /sbin/ldconfig
 
-%files
+%files -f %{_builddir}/%{name}.llvm
 %{_bindir}/cargo
 %{_bindir}/cargo-clippy
 %{_bindir}/cargo-fmt
@@ -130,7 +136,6 @@ cargo run --offline --manifest-path %{_builddir}/hello-cargo/Cargo.toml
 %{_bindir}/rustc
 %{_bindir}/rustdoc
 %{_bindir}/rustfmt
-%{_prefix}/lib/libLLVM*
 %{_prefix}/lib/librustc_driver-*.so
 %{rustlib}
 %{_libexecdir}/rust-analyzer-proc-macro-srv
