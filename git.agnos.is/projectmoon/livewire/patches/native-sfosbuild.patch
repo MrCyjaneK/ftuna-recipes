@@ -1,0 +1,153 @@
+--- a/rpm/harbour-livewire.spec	2026-12-26 22:10:13
++++ b/rpm/harbour-livewire.spec	2026-12-26 22:10:13
+@@ -1,16 +1,6 @@
+ %bcond_with harbour
+ 
+-%ifarch %arm
+-%define rust_triple armv7-unknown-linux-gnueabihf
+-%endif
+-%ifarch aarch64
+-%define rust_triple aarch64-unknown-linux-gnu
+-%endif
+-%ifarch %ix86
+-%define rust_triple i686-unknown-linux-gnu
+-%endif
+-
+-%define targetdir target/sfos-%{rust_triple}/%{rust_triple}/release
++%define targetdir target/release
+ %define datadir %{_datadir}/%{name}
+ %define maplibre_staging libs/_install-%{_arch}
+ %define maplibre_qmldir %{datadir}/maplibre/qml/LivewireMapboxMap
+@@ -19,7 +9,7 @@
+ 
+ Name:       harbour-livewire
+ Summary:    Native XMPP client for Sailfish OS
+-Version:    %{?livewire_version}%{!?livewire_version:0.7.4}
++Version:    0.7.4
+ Release:    1
+ License:    AGPLv3
+ Group:      Qt/Qt
+@@ -54,15 +44,16 @@
+ BuildRequires: pkgconfig(Qt5OpenGL)
+ BuildRequires: pkgconfig(libpulse-simple)
+ BuildRequires: patch
+-BuildRequires: rust
+-BuildRequires: rust-std-static
+-BuildRequires: cargo
++BuildRequires: rust >= 1.94
++BuildRequires: cargo >= 1.94
+ BuildRequires: gettext
+ BuildRequires: libatomic-static
+ BuildRequires: gcc-c++
+ BuildRequires: cmake
+ BuildRequires: make
+ BuildRequires: perl
++BuildRequires: git
++BuildRequires: libxml2
+ BuildRequires: pkgconfig(openssl)
+ BuildRequires: zlib-devel
+ 
+@@ -71,71 +62,40 @@
+ OMEMO encryption, media sharing, and background notifications.
+ 
+ %prep
+-%setup -q -n %{name}-%{version}
++# GNU tar can fail on the /rpmbuild bind mount with
++# "Directory renamed before its status could be extracted".
++rm -rf %{name}-%{version} /tmp/%{name}-unpack
++mkdir -p /tmp/%{name}-unpack
++cd /tmp/%{name}-unpack
++/usr/bin/bzip2 -dc %{SOURCE0} | /bin/tar -xof -
++cd %{_builddir}
++cp -a /tmp/%{name}-unpack/%{name}-%{version} .
++rm -rf /tmp/%{name}-unpack
++%setup -q -T -D -n %{name}-%{version}
+ 
+ %build
+ rustc --version
+ cargo --version
+ 
+-%ifarch %arm
+-export CARGO_BUILD_TARGET=armv7-unknown-linux-gnueabihf
+-export CARGO_TARGET_ARMV7_UNKNOWN_LINUX_GNUEABIHF_LINKER=armv7hl-meego-linux-gnueabi-gcc
+-export CC_armv7_unknown_linux_gnueabihf=armv7hl-meego-linux-gnueabi-gcc
+-export CXX_armv7_unknown_linux_gnueabihf=armv7hl-meego-linux-gnueabi-g++
+-export AR_armv7_unknown_linux_gnueabihf=armv7hl-meego-linux-gnueabi-ar
+-%endif
+-%ifarch aarch64
+-export SB2_RUST_TARGET_TRIPLE=aarch64-unknown-linux-gnu
+-export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-meego-linux-gnu-gcc
+-export CC_aarch64_unknown_linux_gnu=aarch64-meego-linux-gnu-gcc
+-export CXX_aarch64_unknown_linux_gnu=aarch64-meego-linux-gnu-g++
+-export AR_aarch64_unknown_linux_gnu=aarch64-meego-linux-gnu-ar
+-export CFLAGS_aarch64_unknown_linux_gnu="$CFLAGS -march=armv8-a+crypto+fp+simd+sha2"
+-%endif
++# sfosbuild compiles in a native Sailfish rootfs. The upstream spec targets
++# the Mer SDK, with meego cross compilers and rust-std-static.
++export CC=gcc
++export CXX=g++
++export AR=ar
++export HOST_CC=gcc
++export HOST_CXX=g++
++unset CFLAGS CXXFLAGS
+ 
+ # aws-lc-sys 0.45's cc build lets our -O2 override jitterentropy's required -O0; CMake sets it per file.
+ export AWS_LC_SYS_CMAKE_BUILDER=1
+-%ifarch %ix86
+-export SB2_RUST_TARGET_TRIPLE=i686-unknown-linux-gnu
+-export CARGO_TARGET_I686_UNKNOWN_LINUX_GNU_LINKER=i486-meego-linux-gnu-gcc
+-export CC_i686_unknown_linux_gnu=i486-meego-linux-gnu-gcc
+-export CXX_i686_unknown_linux_gnu=i486-meego-linux-gnu-g++
+-export AR_i686_unknown_linux_gnu=i486-meego-linux-gnu-ar
+-%endif
+ 
+-# sqlx's proc macro forces a host-side (i686 tooling) build of libsqlite3-sys,
+-# so it needs a real i486 compiler rather than SB2's target one.
+-TOOLING=/srv/mer/toolings/SailfishOS-$SFOS_VERSION
+-export HOST_CC=$TOOLING/opt/cross/bin/i486-meego-linux-gnu-gcc
+-export HOST_CXX=$TOOLING/opt/cross/bin/i486-meego-linux-gnu-g++
+-
+-# That gcc looks its assembler up as a bare `as`, which SB2 rewrites to the
+-# target's; on aarch64 that one rejects gcc's --32. -B pins the i486 assembler,
+-# and --sysroot is what lets the cross gcc find stdio.h.
+-mkdir -p host-tools
+-ln -sf $TOOLING/opt/cross/bin/i486-meego-linux-gnu-as host-tools/as
+-export HOST_CFLAGS="--sysroot=$TOOLING -B$(pwd)/host-tools/"
+-export HOST_CXXFLAGS="$HOST_CFLAGS"
+-unset CFLAGS CXXFLAGS
+-
+-export CARGO_TARGET_DIR=target/sfos-%{rust_triple}
+-# Persist the crate registry and git checkouts; sfos/build.sh mounts a volume at
+-# this path. Default is the target rootfs, which a --rm container throws away.
+-export CARGO_HOME=%{?livewire_cargo_home}%{!?livewire_cargo_home:/.cargo}
++export CARGO_TARGET_DIR=target
++export CARGO_HOME="$PWD/.cargo-home"
+ mkdir -p "$CARGO_HOME"
+-# The image ships /.cargo/config with the i686 linker; keep it after relocating.
+-if [ "$CARGO_HOME" != "/.cargo" ] && [ -f /.cargo/config ]; then
+-    cp -n /.cargo/config "$CARGO_HOME/config" || :
+-fi
+ export QMAKE=/usr/bin/qmake
+ export PATH=/usr/bin:/bin:/usr/sbin:/sbin:$PATH
+ export GETTEXT_SYSTEM=1
+-# SB2's fork/exec emulation can deadlock under parallel rustc processes.
+-# Allow an explicit override, but build serially by default.
+-export CARGO_BUILD_JOBS=%{?cargo_jobs}%{!?cargo_jobs:1}
+-export PKG_CONFIG_ALLOW_CROSS_i686_unknown_linux_gnu=1
+-export PKG_CONFIG_ALLOW_CROSS_armv7_unknown_linux_gnueabihf=1
+-export PKG_CONFIG_ALLOW_CROSS_aarch64_unknown_linux_gnu=1
++export CARGO_BUILD_JOBS=%{?cargo_jobs}%{!?cargo_jobs:$(getconf _NPROCESSORS_ONLN)}
+ export RUSTFLAGS=""
+ %ifarch aarch64
+ # aes 0.8 and polyval 0.6 use the ARMv8 crypto instructions only with these cfgs.
+@@ -152,9 +112,7 @@
+ cargo build --release --no-default-features -p livewire -p livewire-tools \
+     --bin livewire --bin livewire-notification-client --bin channel_tool --features "$FEATURES"
+ 
+-# Bundled map libraries. CMake reads CC/CXX/CFLAGS/CXXFLAGS, none of which are
+-# exported here (the cross settings above are cargo's CC_<triple> forms and the
+-# HOST_* vars cc-rs reads), so this picks up the SB2 target toolchain.
++# Bundled map libraries. CMake reads CC/CXX from the native toolchain.
+ MAP_BUILD_JOBS=%{?map_build_jobs}%{!?map_build_jobs:4} \
+     sh scripts/build-maps.sh "$PWD/libs/_install-%{_arch}" %{_arch}
+ 

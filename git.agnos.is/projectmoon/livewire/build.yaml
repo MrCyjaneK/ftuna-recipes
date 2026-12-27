@@ -1,0 +1,27 @@
+name: Livewire
+commit: d3d519eb6e08c3ee2c3de396394b27a714bbcce3
+path: rpm/harbour-livewire.spec
+ai: C
+arches: aarch64
+network: true
+description: |
+  Native XMPP client for Sailfish OS.
+
+  - OMEMO encryption, including OMEMO 2 and OMEMO legacy
+  - Private encrypted groups and public channels
+  - Text, images, video, voice messages, replies, reactions, and receipts
+  - Message sync across devices, roster, presence, and push notifications
+
+  https://git.agnos.is/projectmoon/livewire
+
+icon: https://git.agnos.is/api/v1/repos/projectmoon/livewire/raw/assets/logo-sailfish-512.png?ref=d3d519eb6e08c3ee2c3de396394b27a714bbcce3
+screenshots:
+  - https://git.agnos.is/api/v1/repos/projectmoon/livewire/raw/screenshots/screen1.png?ref=d3d519eb6e08c3ee2c3de396394b27a714bbcce3
+  - https://git.agnos.is/api/v1/repos/projectmoon/livewire/raw/screenshots/screen2.png?ref=d3d519eb6e08c3ee2c3de396394b27a714bbcce3
+  - https://git.agnos.is/api/v1/repos/projectmoon/livewire/raw/screenshots/screen3.png?ref=d3d519eb6e08c3ee2c3de396394b27a714bbcce3
+install:
+  - harbour-livewire
+depends:
+  - github.com/mrcyjanek/ftuna_rust_empty_repo
+repos:
+  - https://repo-oss.ftuna.eu/{version}/{arch};https://repo-oss.ftuna.eu/ftuna-oss.key
