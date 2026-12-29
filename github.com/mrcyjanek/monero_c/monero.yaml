@@ -1,5 +1,5 @@
 name: Monero wallet library
-commit: 9f897638fcd4a7885d4af1795ba6e135df440c45
+commit: ee0fbce1165b5cccfbedba335bdcc60e69f184bb
 ai: H
 path: .
 overlay: monero/overlay
